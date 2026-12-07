@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — AAI Footwear</title>
+  <script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="max-w-[1280px] mx-auto px-8 py-6 grid grid-cols-2 md:grid-cols-3 items-center">
+    <a href="index.html" class="font-instrument text-[30px] tracking-tighter">AAI Footwear</a>
+    <nav class="hidden md:flex justify-center gap-10">
+      <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="collection.html">Collection</a>
+      <a class="nav-link" href="about.html">About Us</a><a class="nav-link" href="contact.html" style="opacity:.55">Contact</a>
+    </nav>
+  </header>
+
+  <main class="max-w-[1100px] mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="label rise">AAI FOOTWEAR — CONTACT</p>
+      <h1 class="font-instrument text-[48px] sm:text-[72px] leading-[.95] tracking-[-2px] mt-6 rise" style="animation-delay:.15s">Get in Touch.</h1>
+      <p class="text-[18px] leading-relaxed text-[hsl(215,25%,32%)] mt-6 rise" style="animation-delay:.3s">Message any of us directly on Instagram for orders, sizing, or enquiries.</p>
+    </div>
+
+    <!-- Edit the team here. Leave handle empty to show "Account not found". -->
+    <div id="team" class="grid gap-6 sm:grid-cols-3 mt-20"></div>
+  </main>
+
+  <script>
+    const TEAM = [
+      { name: 'M. Ahmad Umer Virk', handle: 'ahmad_umer05', dp: 'images/dp-ahmad.png' },
+      { name: 'Abdullah Randhawa', handle: 'abbdd_ullah', dp: 'images/dp-abdullah.png' },
+      { name: '', handle: '', dp: 'images/dp-missing.png' }, // account no longer available
+    ];
+    const img = (m) => `<img src="${m.dp}" alt="${m.name || 'Account not found'}" class="w-28 h-28 rounded-full object-cover mx-auto mb-6 border border-black/10" onerror="this.style.display='none'">`;
+    document.getElementById('team').innerHTML = TEAM.map((m) => m.handle
+      ? `<a href="https://www.instagram.com/${m.handle}/" target="_blank" rel="noopener" class="block border border-black/10 bg-white p-8 text-center transition-transform hover:-translate-y-1">
+           ${img(m)}
+           <h3 class="font-instrument text-[28px] leading-tight">${m.name}</h3>
+           <p class="text-[14px] text-[hsl(215,25%,32%)] mt-2">@${m.handle}</p>
+           <span class="inline-block mt-6 text-[12px] uppercase tracking-widest border-b border-[#0f172a] pb-0.5">Open Instagram</span>
+         </a>`
+      : `<div class="border border-black/10 bg-white p-8 text-center">
+           ${img(m)}
+           <h3 class="font-instrument text-[28px] leading-tight text-[#0f172a]/60">Account not found</h3>
+           <p class="text-[14px] text-[#0f172a]/40 mt-2">0 posts · 0 followers · 0 following</p>
+         </div>`).join('');
+  </script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+</body></html>

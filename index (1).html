@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AAI Footwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+    :root{--primary-text:#0f172a;--muted-text:hsl(215,25%,32%);--bg-basis:hsl(201,100%,13%)}
+    .font-instrument{font-family:'Instrument Serif',serif}
+    .font-inter{font-family:'Inter',sans-serif}
+    @keyframes fade-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .animate-fade-rise{animation:fade-rise .8s ease-out forwards;opacity:0}
+    .delay-200{animation-delay:.2s}.delay-400{animation-delay:.4s}
+    .h1-hero{font-size:80px;line-height:.95;letter-spacing:-2.46px}
+    @media (max-width:640px){.h1-hero{font-size:48px;letter-spacing:-1px}}
+    .btn-pill{transition:transform .3s ease-in-out}.btn-pill:hover{transform:scale(1.03)}
+    em{font-style:normal;font-weight:400;color:#000}
+    .hero-content-wrapper{text-shadow:0 1px 2px rgba(255,255,255,.5)}
+  </style>
+</head>
+<body>
+  <div class="min-h-screen relative overflow-hidden flex flex-col">
+    <div class="absolute inset-0 z-0 bg-[hsl(201,100%,13%)]">
+      <!-- No loop: plays once, then main.js pauses it on the final frame -->
+      <video id="hero-video" autoplay muted playsinline preload="auto" class="w-full h-full object-cover">
+        <source src="https://designerstephen.github.io/public-assets/videos/serene-art-hero.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-white/20"></div>
+    </div>
+
+    <nav class="relative z-50 w-full">
+      <div class="max-w-[1280px] mx-auto px-8 py-6 grid grid-cols-2 md:grid-cols-3 items-center">
+        <div class="flex items-center">
+          <a href="index.html" id="brand-logo" class="font-instrument text-[30px] font-normal text-[#0f172a] tracking-tighter">AAI Footwear</a>
+        </div>
+        <div class="hidden md:flex justify-center gap-10">
+          <a href="index.html" id="nav-home" class="font-inter text-[14px] font-medium text-[#0f172a] hover:opacity-70 transition-opacity uppercase tracking-widest">Home</a>
+          <a href="collection.html" id="nav-collection" class="font-inter text-[14px] font-medium text-[#0f172a] hover:opacity-70 transition-opacity uppercase tracking-widest">Collection</a>
+          <a href="about.html" id="nav-about" class="font-inter text-[14px] font-medium text-[#0f172a] hover:opacity-70 transition-opacity uppercase tracking-widest">About Us</a>
+          <a href="contact.html" id="nav-contact" class="font-inter text-[14px] font-medium text-[#0f172a] hover:opacity-70 transition-opacity uppercase tracking-widest">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="relative z-10 flex-1 flex flex-col justify-center items-center px-6">
+      <div class="max-w-[1280px] w-full text-center flex flex-col items-center">
+        <h1 class="h1-hero font-instrument text-[#0f172a] animate-fade-rise max-w-5xl mb-8">Step Into <em>Elegance</em>.</h1>
+        <p class="font-inter text-[18px] md:text-[20px] text-[hsl(215,25%,32%)] max-w-[670px] leading-[1.625] animate-fade-rise delay-200 mb-12">
+          Discover footwear where timeless design meets exceptional craftsmanship. Every step tells a story of style, comfort, and confidence.
+        </p>
+        <div class="animate-fade-rise delay-400">
+          <a href="collection.html" id="hero-cta-main" class="btn-pill inline-block bg-black text-white font-inter text-[16px] font-medium px-[56px] py-[20px] rounded-full uppercase tracking-widest">Purchase Shoes</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="relative z-10 w-full pb-8 px-8 flex justify-between items-end animate-fade-rise delay-400">
+      <div class="flex flex-col gap-2">
+        <p class="font-inter text-[11px] font-medium uppercase text-[#0f172a]/50 tracking-[0.2em]">The Artisanal Series</p>
+        <p class="font-inter text-[14px] font-medium text-[#0f172a]">Signature Collection 25'</p>
+      </div>
+      <div class="flex gap-6">
+        <a href="#" id="social-ig" class="text-[#0f172a] hover:opacity-60 transition-opacity"><iconify-icon icon="lucide:instagram" class="text-xl"></iconify-icon></a>
+        <a href="#" id="social-tw" class="text-[#0f172a] hover:opacity-60 transition-opacity"><iconify-icon icon="lucide:twitter" class="text-xl"></iconify-icon></a>
+      </div>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+</body></html>

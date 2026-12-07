@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Collection — AAI Footwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/collection.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="max-w-[1280px] mx-auto px-8 py-6 grid grid-cols-2 md:grid-cols-3 items-center">
+    <a href="index.html" class="font-instrument text-[30px] tracking-tighter">AAI Footwear</a>
+    <nav class="hidden md:flex justify-center gap-10">
+      <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="collection.html" style="opacity:.55">Collection</a>
+      <a class="nav-link" href="about.html">About Us</a><a class="nav-link" href="contact.html">Contact</a>
+    </nav>
+    <div class="flex justify-end items-center gap-4">
+      <button id="cart-btn" class="relative p-2" aria-label="Open cart">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-black text-white text-[10px] w-[18px] h-[18px] rounded-full items-center justify-center" style="display:none">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="text-center px-6 pt-16 pb-24 max-w-3xl mx-auto">
+    <p class="label rise">AAI FOOTWEAR — THE COLLECTION</p>
+    <h1 class="font-instrument text-[48px] sm:text-[80px] leading-[.95] tracking-[-2px] mt-6 rise" style="animation-delay:.15s">Crafted for Every Step.</h1>
+    <p class="text-[18px] leading-relaxed text-[hsl(215,25%,32%)] mt-8 rise" style="animation-delay:.3s">Explore our collection of thoughtfully designed footwear, where exceptional craftsmanship meets timeless elegance.</p>
+    <p class="label mt-10 rise" style="animation-delay:.45s">10 EXCLUSIVE DESIGNS</p>
+  </section>
+
+  <main class="max-w-[1280px] mx-auto px-8 pb-32"><div id="grid" class="grid-products"></div></main>
+  <footer class="border-t border-black/10 py-10 text-center label">© AAI Footwear</footer>
+
+  <!-- 3D + details modal -->
+  <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div id="stage" class="stage">
+        <div id="stage-msg" class="stage-msg"></div>
+        <button id="m-reset" class="absolute bottom-4 left-4 btn-ghost bg-white text-[11px] uppercase tracking-widest px-4 py-2 z-10">Reset View</button>
+        <span class="absolute bottom-4 right-4 label z-10 hidden sm:block">Drag to rotate · Scroll to zoom</span>
+      </div>
+      <div class="p-8 sm:p-10 flex flex-col overflow-auto">
+        <button id="m-close" class="self-end text-[12px] uppercase tracking-widest opacity-60 hover:opacity-100 mb-4">Close ✕</button>
+        <h2 id="m-name" class="font-instrument text-[40px] leading-none"></h2>
+        <p id="m-price" class="mt-3 text-[16px]"></p>
+        <p id="m-desc" class="mt-4 text-[14px] leading-relaxed text-[hsl(215,25%,32%)]"></p>
+        <p class="label mt-8 mb-3">Size (EU)</p><div id="m-sizes" class="flex flex-wrap gap-2"></div>
+        <p class="label mt-6 mb-3">Colour — <span id="m-color-name" class="normal-case tracking-normal"></span></p><div id="m-colors" class="flex gap-3"></div>
+        <p class="label mt-6 mb-3">Quantity</p>
+        <div class="flex items-center gap-5"><button id="m-minus" class="chip">−</button><span id="m-qty" class="w-6 text-center"></span><button id="m-plus" class="chip">+</button></div>
+        <div class="mt-auto pt-8">
+          <p id="m-err" class="text-[13px] text-red-700 min-h-[20px]"></p>
+          <div class="flex justify-between mb-4 text-[14px]"><span>Total</span><span id="m-total" class="font-medium"></span></div>
+          <button id="m-add" class="btn-pill w-full py-4 text-[13px] uppercase tracking-widest">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div id="drawer-bg" class="overlay" style="z-index:105"></div>
+  <aside id="drawer" class="drawer">
+    <div class="flex justify-between items-center p-6 border-b border-black/10"><h2 class="font-instrument text-[30px]">Your Cart</h2><button id="drawer-close" class="text-[12px] uppercase tracking-widest opacity-60 hover:opacity-100">Close ✕</button></div>
+    <div id="cart-items" class="flex-1 overflow-auto px-6"></div>
+    <div class="p-6 border-t border-black/10">
+      <div class="flex justify-between mb-4"><span>Total</span><span id="cart-total" class="font-medium"></span></div>
+      <button id="checkout" class="btn-pill w-full py-4 text-[13px] uppercase tracking-widest">Checkout</button>
+    </div>
+  </aside>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/collection.js"></script>
+</body></html>
